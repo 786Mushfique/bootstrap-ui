@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complex UI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    html, body {
+      overflow-x: hidden;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #f8f9fa;
+      border-bottom: 1px solid #ddd;
+    }
+
+    /* Carousel */
+    .carousel-item img {
+      height: 450px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .carousel-caption {
+      bottom: 50px;
+    }
+
+    /* Flex Section */
+    .flex-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 40px auto;
+    }
+
+    .flex-section .flex-item {
+      text-align: center;
+      max-width: 300px;
+    }
+
+    .flex-section img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    /* Image Box Section */
+    .img-box {
+      background-color: #ccc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #777;
+      font-size: 1.2rem;
+      border-radius: 5px;
+      border: 1px solid #aaa;
+      overflow: hidden;
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Gallery Grid */
+   .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 30px 15px;
+      margin-bottom: 30px;
+      aspect-ratio: 3;
+    }
+
+    .photo-grid div {
+      background-color: #ccc;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      color: rgba(0, 0, 0, 0.4);
+      font-weight: 600;
+    }
+
+    .photo1 { grid-row: span 2; }
+    .photo8 { grid-column: span 2; }
+
+    /* Cards Section */
+    .card {
+      width: 100%;
+      max-width: 350px;
+      height: 400px;   
+      margin: auto;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      border: none;
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-img-top {
+      height: 180px; 
+      object-fit: cover;
+      border-top-left-radius: 0.25rem;
+      border-top-right-radius: 0.25rem;
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-body .btn {
+      margin-top: auto;
+    }
+
+    /* Footer */
+    footer {
+      background: #f8f9fa;
+      padding: 40px 0;
+      border-top: 1px solid #ddd;
+    }
+
+    footer a {
+      color: #0d6efd;
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    .back-to-top {
+      background-color: #0d6efd;
+      color: #fff;
+      border-radius: 20px;
+      padding: 5px 15px;
+      font-size: 14px;
+      display: inline-block;
+      margin-top: 5px;
+    }
+
+    @media (max-width: 768px) {
+      .carousel-caption {
+        font-size: 14px;
+        bottom: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light px-4">
+    <a class="navbar-brand fw-bold" href="#">Complex UI</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Portfolio</a></li>
+      </ul>
+      <form class="d-flex">
+        <input class="form-control me-2" type="search" placeholder="Search" />
+        <button class="btn btn-outline-primary" type="submit">Search</button>
+      </form>
+    </div>
+  </nav>
+
+  <!-- Carousel -->
+  <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="https://plus.unsplash.com/premium_photo-1667354154786-ffa8c3d68af7?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8YWklMjBnZW5lcmF0ZWR8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=600" class="d-block w-100" alt="city" />
+        <div class="carousel-caption text-start">
+          <h5>Explore Stunning Cities</h5>
+          <p>Discover the most beautiful urban landscapes from around the world.</p>
+          <a href="#" class="btn btn-primary">Get Started</a>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=1200&q=80" class="d-block w-100" alt="building" />
+        <div class="carousel-caption text-start">
+          <h5>Architectural Marvels</h5>
+          <p>Experience breathtaking structures and innovative designs.</p>
+          <a href="#" class="btn btn-primary">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flex Section -->
+  <section class="flex-section container">
+    <div class="flex-item">
+      <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=500&q=60" alt="team" />
+      <p class="mt-2">Meet our expert team delivering top-notch services.</p>
+    </div>
+    <div class="flex-item">
+      <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=500&q=60" alt="work" />
+      <p class="mt-2">Our innovative work approach ensures high quality results.</p>
+    </div>
+    <div class="flex-item">
+      <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=500&q=60" alt="design" />
+      <p class="mt-2">Creative designs that bring ideas to life visually.</p>
+    </div>
+  </section>
+
+  <!-- Gallery Grid -->
+   <section class="photo-grid container">
+    <div class="photo1" style="background-image: url('https://images.unsplash.com/photo-1503264116251-35a269479413?auto=format&fit=crop&w=600&q=60');"></div>
+    <div style="background-image: url('https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=600&q=60');"></div>
+    <div style="background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=60');"></div>
+    <div style="background-image: url('https://images.unsplash.com/photo-1473181488821-2d23949a045a?auto=format&fit=crop&w=600&q=60');"></div>
+    <div style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=60');"></div>
+    <div style="background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=60');"></div>
+    <div style="background-image: url('https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=60');"></div>
+  </section>
+
+  <!-- Image Boxes -->
+  <div class="container mb-5">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="img-box" style="height: 200px;">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=60" alt="Design Studio" />
+        </div>
+      </div>
+      <div class="col-md-8">
+        <div class="img-box" style="height: 200px;">
+          <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=60" alt="Creative Workspace" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cards Section -->
+  <section class="container py-5">
+    <div class="row justify-content-center g-4">
+      <div class="col-md-4 d-flex">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=600&q=60" class="card-img-top" alt="Innovation" />
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Innovative Solutions</h5>
+            <p class="card-text">We create cutting-edge solutions to solve real-world problems efficiently.</p>
+            <a href="#" class="btn btn-primary mt-auto">Discover More</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 d-flex">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=60" class="card-img-top" alt="Collaboration" />
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Collaborative Work</h5>
+            <p class="card-text">Our team works closely with clients to deliver the best results together.</p>
+            <a href="#" class="btn btn-primary mt-auto">Learn How</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 d-flex">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=600&q=60" class="card-img-top" alt="Design Creativity" />
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Creative Designs</h5>
+            <p class="card-text">Our designs are visually appealing, functional, and tailored to your needs.</p>
+            <a href="#" class="btn btn-primary mt-auto">View Portfolio</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container text-center text-md-start">
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <h6>Useful Links</h6>
+          <a href="#">Home</a><br />
+          <a href="#">Services</a><br />
+          <a href="#">Portfolio</a>
+        </div>
+        <div class="col-md-4 mb-3">
+          <h6>More Links</h6>
+          <a href="#">About Us</a><br />
+          <a href="#">Blog</a><br />
+          <a href="#">Contact</a>
+        </div>
+        <div class="col-md-4 mb-3">
+          <h6>Contact Us</h6>
+          <p>Email: info@complexui.com</p>
+          <p>Phone: +1 (555) 123-4567</p>
+          <a href="#" class="back-to-top">Back to Top</a>
+        </div>
+      </div>
+      <div class="text-center mt-3">
+        © 2025 Complex UI. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
